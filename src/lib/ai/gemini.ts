@@ -47,8 +47,8 @@ import {
 } from "./prompts";
 
 // Model selection
-const FAST_MODEL = "gemini-2.5-flash"; // Text operations
-const VISION_MODEL = "gemini-2.5-flash"; // Vision operations (flash supports vision too)
+const FAST_MODEL = "gemini-3.5-flash-lite"; // Text operations
+const VISION_MODEL = "gemini-3.5-flash-lite"; // Vision operations (flash supports vision too)
 
 export class GeminiProvider implements AIProvider {
   private client: GoogleGenAI;
@@ -482,7 +482,7 @@ export class GeminiProvider implements AIProvider {
   }
 
   async completeJSON(prompt: string, temperature = 0.2): Promise<string> {
-    // gemini-2.5-flash "thinks" by default. Thinking is what pushed the
+    // gemini-3.5-flash-lite "thinks" by default. Thinking is what pushed the
     // three-slice taste profile past Gemini's server deadline (production
     // logged 504 DEADLINE_EXCEEDED on 2026-09-12). Budget 0 skips it.
     const response = await this.client.models.generateContent({
